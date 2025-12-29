@@ -48,3 +48,35 @@ app.post("/menu", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+
+// ویرایش آیتم منو
+app.put("/menu/:id", (req, res) => {
+  const { id } = req.params;
+  const { title, price } = req.body;
+
+  const item = menu.find((m) => m.id === parseInt(id));
+  if (!item) {
+    return res.status(404).json({ message: "Menu item not found" });
+  }
+
+  // بروزرسانی مقادیر
+  if (title) item.title = title;
+  if (price) item.price = price;
+
+  res.json(item);
+});
+
+
+// حذف آیتم منو
+app.delete("/menu/:id", (req, res) => {
+  const { id } = req.params;
+
+  const index = menu.findIndex((m) => m.id === parseInt(id));
+  if (index === -1) {
+    return res.status(404).json({ message: "Menu item not found" });
+  }
+
+  const deletedItem = menu.splice(index, 1);
+  res.json(deletedItem[0]);
+});
